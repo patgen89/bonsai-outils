@@ -100,7 +100,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(2,41,39,.86);backdrop-fi
       <span class="eyebrow">Radar des taux · BONSAÏ</span>
       <h1>Les taux bougent. <span class="it"><span style="white-space:nowrap">Y a-t-il</span> quelque chose à faire pour toi ?</span></h1>
       <p class="lead">Choisis ta situation et vérifie en 30 secondes s'il y a quelque chose à faire maintenant.</p>
-      <div class="qs"><a href="#variable">Tu es à taux variable&nbsp;?</a><a href="#renouvellement">Ton renouvellement arrive en 2027&nbsp;?</a><a href="#liquidite">Tu as besoin de liquidité&nbsp;?</a><a href="#briser">Tu penses briser ton hypothèque&nbsp;?</a></div>
+      <div class="qs"><a href="#variable">Tu es à taux variable&nbsp;?</a><a href="#renouvellement">Ton renouvellement arrive en 2027&nbsp;?</a><a href="#liquidite">Tu as besoin de liquidité&nbsp;?</a><a href="#briser">Tu penses briser ton hypothèque&nbsp;?</a><a href="#smith">Tu veux rembourser ton hypothèque plus vite&nbsp;?</a></div>
       <div class="ctas">
         <a class="btn btn-gold" href="#outils">Vérifier ma situation</a>
         <a class="btn btn-ghost" href="https://rdv.bonsaisf.com/#/RDVDominique">Parler à Dominique</a>
@@ -195,7 +195,7 @@ h2{font-weight:800;font-size:clamp(30px,4.6vw,52px);line-height:1.02;letter-spac
       <button class="tab" role="tab" id="t-renouvellement" data-id="renouvellement"><span class="n">2</span><b>Ton renouvellement arrive ?</b><span>Ton nouveau paiement</span></button>
       <button class="tab" role="tab" id="t-liquidite" data-id="liquidite"><span class="n">3</span><b>Besoin de liquidité ?</b><span>Ce que ta maison peut débloquer</span></button>
       <button class="tab" role="tab" id="t-briser" data-id="briser"><span class="n">4</span><b>Briser ou pas ?</b><span>Ta pénalité contre ton économie</span></button>
-      <button class="tab" role="tab" id="t-smith" data-id="smith"><span class="n">5</span><b>Manœuvre Smith</b><span>Rendre tes intérêts déductibles</span></button>
+      <button class="tab" role="tab" id="t-smith" data-id="smith"><span class="n">5</span><b>Manœuvre Smith</b><span>Rembourse ton hypothèque plus vite</span></button>
     </div>
     <div class="panel" id="panel" role="tabpanel">
       <div class="form" id="form"></div>
@@ -309,7 +309,7 @@ const TOOLS={
    return {k:'Pour chaque hausse de 0,25 point',big:'+'+money.format(steps[0][1]),cls:'up',sub:`de plus par mois sur un paiement actuel de ${money.format(a)}.`,
     bars:steps.map(([s,d])=>['+'+pct(s).replace(' %',' pt'),d,mx,'hot']),barsVal:d=>'+'+money.format(d)+'/mois',
     cta:'Tu hésites entre rester au variable ou bloquer un taux fixe ? On regarde ta situation ensemble.',btn:'Variable ou fixe : en parler'}}},
- smith:{t:'Manœuvre Smith',q:'Chaque mois, le capital remboursé est réemprunté pour investir : les intérêts deviennent déductibles, et le remboursement d\'impôt va directement sur l\'hypothèque.',
+ smith:{t:'Rembourse ton hypothèque plus vite',q:'Avec la manœuvre Smith, chaque mois, le capital remboursé est réemprunté pour investir : les intérêts deviennent déductibles, et le remboursement d\'impôt va directement sur l\'hypothèque.',
   f:[['solde','Solde hypothécaire',350000,50000,1500000,5000,'$'],['taux','Taux hypothécaire',4.84,0.5,9,0.01,'%'],['amort','Amortissement restant',25,5,30,1,'ans'],['marge','Taux de la marge de crédit',5.20,1,12,0.05,'%'],['tmi','Ton taux marginal d\'impôt',37.12,10,54,0.1,'%']],
   calc:v=>{const i=im(v.taux),M=pay(v.solde,v.taux,v.amort);let B=v.solde,D=0,ded=0,n=0,r1=0,r5=0,tot=0;
    while(B>0.5&&n<v.amort*12){const int=B*i,p=Math.min(M-int,B);B-=p;D+=p;ded+=D*v.marge/100/12;n++;
