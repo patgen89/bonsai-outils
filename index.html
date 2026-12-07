@@ -82,6 +82,14 @@ header{position:sticky;top:0;z-index:20;background:rgba(2,41,39,.86);backdrop-fi
 @keyframes pulse{0%,100%{r:6;opacity:1}50%{r:11;opacity:.55}}
 .stepline{animation:draw 2.2s ease-out forwards}
 .dot-now{animation:pulse 2.4s ease-in-out infinite}
+.now-rates{margin-top:14px;padding-top:14px;border-top:1px solid rgba(242,233,214,.12)}
+.nr-h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.nr-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
+.nr-g div{border:1px solid rgba(199,165,92,.25);border-radius:12px;padding:10px 12px}
+.nr-g b{display:block;font-size:22px;font-weight:800;white-space:nowrap}
+.nr-g span{font-size:12.5px;color:var(--soft);line-height:1.3;display:block}
+.now-rates p{margin:8px 0 0;font-size:12.5px;color:var(--soft)}
+@media(max-width:560px){.nr-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){.hero .inner{grid-template-columns:minmax(0,1fr)}}
 </style>
 <main id="top">
@@ -107,6 +115,16 @@ header{position:sticky;top:0;z-index:20;background:rgba(2,41,39,.86);backdrop-fi
       <div class="cap"><span>Taux directeur · Banque du Canada</span><span>2023 → 2026</span></div>
       <div class="now" id="nowRate">2,50 %<small id="nowNote">1re hausse depuis 2023</small></div>
       <div class="fig"><svg id="rateFig" role="img" aria-label="Courbe en escalier du taux directeur"></svg></div>
+      <div class="now-rates">
+        <div class="nr-h"><span>Les taux du moment chez BONSAÏ</span><span id="nrDate">7 déc. 2026</span></div>
+        <div class="nr-g">
+          <div><b id="nrFixe">4,74 %</b><span>Fixe 5 ans · assuré</span></div>
+          <div><b id="nrFixeC">4,84 %</b><span>Fixe 5 ans · conventionnel</span></div>
+          <div><b id="nrVar">3,80 %</b><span>Variable · assuré</span></div>
+          <div><b id="nrVarC">3,90 %</b><span>Variable · conventionnel</span></div>
+        </div>
+        <p>Taux moyens obtenus, à titre indicatif. Le tien dépend de ton dossier.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -219,6 +237,8 @@ const RDV='https://rdv.bonsaisf.com/#/RDVDominique';
 /* Taux directeur : mettre à jour après chaque annonce (dernière ligne = décision la plus récente) */
 const HIST=[['2023-07-12',5.00],['2024-06-05',4.75],['2024-07-24',4.50],['2024-09-04',4.25],['2024-10-23',3.75],['2024-12-11',3.25],['2025-01-29',3.00],['2025-03-12',2.75],['2025-09-17',2.50],['2025-10-29',2.25],['2026-10-28',2.50]];
 const NEXT='2026-12-09';
+/* Taux du moment (fournis par Dominique) : mettre à jour ici. Variable = taux préférentiel (taux directeur + 2,20) moins l'escompte */
+const TAUX={date:'2026-12-07',fixeAssure:4.74,fixeConv:4.84,escompteVarAssure:0.90,escompteVarConv:0.80};
 const money=new Intl.NumberFormat('fr-CA',{style:'currency',currency:'CAD',maximumFractionDigits:0});
 const pct=v=>v.toLocaleString('fr-CA',{minimumFractionDigits:2,maximumFractionDigits:2})+' %';
 const dLong=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('fr-CA',{day:'numeric',month:'short',year:'numeric'})};
@@ -228,6 +248,9 @@ const $=id=>document.getElementById(id);
 const last=HIST[HIST.length-1],prev=HIST[HIST.length-2];
 $('stDir').textContent=pct(last[1]);$('stLast').textContent=dLong(last[0]);$('stNext').textContent=dLong(NEXT);
 $('nowRate').firstChild.textContent=pct(last[1]);
+const prime=last[1]+2.20;
+$('nrDate').textContent=dLong(TAUX.date);$('nrFixe').textContent=pct(TAUX.fixeAssure);$('nrFixeC').textContent=pct(TAUX.fixeConv);
+$('nrVar').textContent=pct(prime-TAUX.escompteVarAssure);$('nrVarC').textContent=pct(prime-TAUX.escompteVarConv);
 const dv=(last[1]-prev[1]).toLocaleString('fr-CA',{minimumFractionDigits:2});$('nowNote').textContent=last[1]>prev[1]?'en hausse de '+dv+' point le '+dLong(last[0]):last[1]<prev[1]?'en baisse de '+dv.replace('-','')+' point le '+dLong(last[0]):'maintenu le '+dLong(last[0]);
 const fig=$('rateFig');
 const t0=new Date(2023,5,1).getTime(),nx=NEXT.split('-').map(Number),t1=new Date(nx[0],nx[1]-1,nx[2]).getTime()+40*864e5;
@@ -256,14 +279,14 @@ const pay=(B,r,years)=>{const i=im(r),n=years*12;return i===0?B/n:B*i/(1-Math.po
 
 const TOOLS={
  renouvellement:{t:'Mon renouvellement',q:'Ton hypothèque arrive à échéance ? Vois tout de suite combien ton paiement mensuel va changer au nouveau taux.',
-  f:[['solde','Solde à renouveler',300000,10000,1500000,5000,'$'],['amort','Amortissement restant',20,5,30,1,'ans'],['actuel','Ton taux actuel',2.29,0.5,9,0.01,'%'],['nouveau','Taux offert aujourd\'hui',4.09,0.5,9,0.01,'%']],
+  f:[['solde','Solde à renouveler',300000,10000,1500000,5000,'$'],['amort','Amortissement restant',20,5,30,1,'ans'],['actuel','Ton taux actuel',2.29,0.5,9,0.01,'%'],['nouveau','Taux offert aujourd\'hui',4.84,0.5,9,0.01,'%']],
   calc:v=>{const a=pay(v.solde,v.actuel,v.amort),b=pay(v.solde,v.nouveau,v.amort),d=b-a,mx=Math.max(a,b);
    return {k:'Ton paiement mensuel',big:(d>=0?'+':'−')+money.format(Math.abs(d)),cls:d>0?'up':'down',
     sub:d>0?`de plus par mois, soit ${money.format(d*60)} sur un terme de 5 ans.`:`de moins par mois, soit ${money.format(-d*60)} d'économie sur 5 ans.`,
     bars:[['Aujourd\'hui',a,mx,'alt'],['Au renouvellement',b,mx,d>0?'hot':'']],
     cta:'Ton renouvellement arrive ? Commence à comparer 120 jours avant l\'échéance, pas à la réception de la lettre de ton prêteur.',btn:'Comparer mes options'}}},
  liquidite:{t:'Besoin de liquidité ?',q:'Rénos, dettes à consolider, mise de fonds sur un plex ou un projet : vois combien ta maison pourrait débloquer, et ce que la consolidation te ferait économiser.',
-  f:[['valeur','Valeur estimée de ta maison',550000,100000,3000000,10000,'$'],['solde','Solde hypothécaire actuel',300000,0,2500000,5000,'$'],['dettes','Dettes à consolider (cartes, prêts)',25000,0,200000,1000,'$'],['tdet','Taux moyen de ces dettes',19.99,3,30,0.25,'%'],['thyp','Taux hypothécaire offert',4.09,0.5,9,0.01,'%']],
+  f:[['valeur','Valeur estimée de ta maison',550000,100000,3000000,10000,'$'],['solde','Solde hypothécaire actuel',300000,0,2500000,5000,'$'],['dettes','Dettes à consolider (cartes, prêts)',25000,0,200000,1000,'$'],['tdet','Taux moyen de ces dettes',19.99,3,30,0.25,'%'],['thyp','Taux hypothécaire offert',4.84,0.5,9,0.01,'%']],
   calc:v=>{const acc=Math.max(0,v.valeur*0.8-v.solde),eco=Math.max(0,v.dettes*(v.tdet-v.thyp)/100),mx=v.valeur;
    return {k:'Équité que tu pourrais aller chercher',big:money.format(acc),cls:acc>0?'down':'up',
     sub:acc>0?(v.dettes>0?`Consolider tes ${money.format(v.dettes)} de dettes pourrait te faire économiser environ ${money.format(eco)} d'intérêts par année.`:'De quoi financer des rénos, un projet ou une mise de fonds.'):'Pas encore d\'équité accessible avec ces chiffres. Chaque paiement t\'en rapproche.',
@@ -271,7 +294,7 @@ const TOOLS={
     cta:'Refinancement, marge hypothécaire ou autre solution : on valide ensemble ce qui est possible pour toi, et à quel coût.',btn:'Valider mes possibilités'}}},
  briser:{t:'Briser ou pas ?',q:'Avant de casser ton hypothèque pour un meilleur taux, compare la pénalité estimée à ce que tu économiserais d\'ici la fin de ton terme.',
   seg:['type',['Taux fixe','fixe'],['Taux variable','variable']],
-  f:[['solde','Solde actuel',300000,10000,1500000,5000,'$'],['contrat','Taux de ton contrat',5.49,0.5,9,0.01,'%'],['offert','Meilleur taux offert aujourd\'hui',4.09,0.5,9,0.01,'%'],['comp','Taux de ton prêteur pour le temps restant',4.79,0.5,9,0.01,'%'],['mois','Mois restants au terme',24,1,60,1,'mois']],
+  f:[['solde','Solde actuel',300000,10000,1500000,5000,'$'],['contrat','Taux de ton contrat',6.09,0.5,9,0.01,'%'],['offert','Meilleur taux offert aujourd\'hui',4.84,0.5,9,0.01,'%'],['comp','Taux de ton prêteur pour le temps restant',5.29,0.5,9,0.01,'%'],['mois','Mois restants au terme',24,1,60,1,'mois']],
   calc:v=>{const trois=v.solde*v.contrat/100/12*3,ird=Math.max(0,v.solde*(v.contrat-v.comp)/100*v.mois/12);
    const pen=v.type==='fixe'?Math.max(trois,ird):trois,eco=Math.max(0,v.solde*(v.contrat-v.offert)/100*v.mois/12),net=eco-pen,mx=Math.max(pen,eco,1);
    return {k:'Bilan estimé si tu brises maintenant',big:(net>=0?'+':'−')+money.format(Math.abs(net)),cls:net>0?'down':'up',
@@ -281,13 +304,13 @@ const TOOLS={
     note:v.type==='fixe'?'Plusieurs grandes banques calculent le différentiel avec leur taux affiché : la pénalité réelle peut être plus élevée.':'',
     cta:'Ta pénalité exacte dépend de ton contrat et de ton prêteur. Dominique la calcule avec toi.',btn:'Faire calculer ma pénalité'}}},
  variable:{t:'Si le variable monte',q:'Ton taux variable suit le taux préférentiel. Vois ce qu\'une ou plusieurs hausses de la Banque du Canada changeraient à ton paiement.',
-  f:[['solde','Solde actuel',400000,10000,1500000,5000,'$'],['amort','Amortissement restant',25,5,30,1,'ans'],['taux','Ton taux variable',4.45,0.5,9,0.01,'%']],
+  f:[['solde','Solde actuel',400000,10000,1500000,5000,'$'],['amort','Amortissement restant',25,5,30,1,'ans'],['taux','Ton taux variable',3.90,0.5,9,0.01,'%']],
   calc:v=>{const a=pay(v.solde,v.taux,v.amort),steps=[0.25,0.5,1].map(s=>[s,pay(v.solde,v.taux+s,v.amort)-a]),mx=steps[2][1];
    return {k:'Pour chaque hausse de 0,25 point',big:'+'+money.format(steps[0][1]),cls:'up',sub:`de plus par mois sur un paiement actuel de ${money.format(a)}.`,
     bars:steps.map(([s,d])=>['+'+pct(s).replace(' %',' pt'),d,mx,'hot']),barsVal:d=>'+'+money.format(d)+'/mois',
     cta:'Tu hésites entre rester au variable ou bloquer un taux fixe ? On regarde ta situation ensemble.',btn:'Variable ou fixe : en parler'}}},
  smith:{t:'Manœuvre Smith',q:'Chaque mois, le capital remboursé est réemprunté pour investir : les intérêts deviennent déductibles, et le remboursement d\'impôt va directement sur l\'hypothèque.',
-  f:[['solde','Solde hypothécaire',350000,50000,1500000,5000,'$'],['taux','Taux hypothécaire',4.09,0.5,9,0.01,'%'],['amort','Amortissement restant',25,5,30,1,'ans'],['marge','Taux de la marge de crédit',5.20,1,12,0.05,'%'],['tmi','Ton taux marginal d\'impôt',37.12,10,54,0.1,'%']],
+  f:[['solde','Solde hypothécaire',350000,50000,1500000,5000,'$'],['taux','Taux hypothécaire',4.84,0.5,9,0.01,'%'],['amort','Amortissement restant',25,5,30,1,'ans'],['marge','Taux de la marge de crédit',5.20,1,12,0.05,'%'],['tmi','Ton taux marginal d\'impôt',37.12,10,54,0.1,'%']],
   calc:v=>{const i=im(v.taux),M=pay(v.solde,v.taux,v.amort);let B=v.solde,D=0,ded=0,n=0,r1=0,r5=0,tot=0;
    while(B>0.5&&n<v.amort*12){const int=B*i,p=Math.min(M-int,B);B-=p;D+=p;ded+=D*v.marge/100/12;n++;
     if(n%12===0){const rf=Math.min(ded*v.tmi/100,B);if(n===12)r1=rf;if(n===60)r5=rf;B-=rf;D+=rf;tot+=ded*v.tmi/100;ded=0}}
