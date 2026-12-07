@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BONSAÏ · Outils hypothécaires</title>
+<meta name="claude:search" content="Page d'outils hypothécaires aux couleurs de BONSAÏ Services financiers. Le visiteur calcule l'impact de son renouvellement, la pénalité pour briser son hypothèque, l'effet d'une hausse sur un taux variable et le potentiel de la manœuvre Smith, puis réserve un appel. Thème forêt sombre, or et crème, avec un graphique du taux directeur en vedette.">
+<meta name="description" content="Calcule en 30 secondes l'impact des taux sur ton hypothèque : renouvellement, pénalité, taux variable et manœuvre Smith.">
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Les taux bougent. Et ton hypothèque ?">
+<meta property="og:description" content="4 outils pour calculer en 30 secondes l'impact des taux sur ton hypothèque. BONSAÏ Services financiers.">
+<meta property="og:image" content="https://bonsai-outils.vercel.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&family=Noto+Serif+JP:wght@600&display=swap">
+<!-- Pixel Meta de BONSAÏ : à insérer ici avant la mise en ligne -->
+<style>
+/* VOICE: calme, posé, expert ; on parle au « tu » comme Dom.
+   IDEA: le « radar des taux » de BONSAÏ, un tableau de bord personnel qu'on consulte après chaque annonce.
+   PICTURE: la courbe en escalier du taux directeur 2023-2026, la dernière marche qui pulse, et le 9 décembre en pointillé.
+   COLOUR/TYPE: forêt #022927, crème, or #C7A55C, braise #D2553A ; Montserrat, Instrument Serif italique, JetBrains Mono (marque BONSAÏ).
+   LAYOUT: bandeau héros, 4 outils en onglets (entrées à gauche, résultat géant à droite), rendez-vous, pied de page. */
+:root{--forest:#022927;--forest-2:#0A3B38;--deep:#011D1C;--cream:#F2E9D6;--paper:#FFFDF7;--ink:#022927;--ink-soft:#45483F;--gold:#C7A55C;--gold-soft:#E2CC98;--ember:#D2553A;--moss:#1F5A4E;--leaf:#5E8C74;--soft:#BDB9AD;--display:Montserrat,system-ui,sans-serif;--serif:'Instrument Serif',Georgia,serif;--mono:'JetBrains Mono',ui-monospace,monospace;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--forest);color:var(--cream);font:16px/1.6 var(--display);overflow-x:clip}
+.band{padding-left:max(16px,5vw);padding-right:max(16px,5vw)}
+.inner{max-width:1180px;margin:0 auto}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;display:inline-flex;align-items:center;gap:10px;color:var(--gold)}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+h1,h2,h3{text-wrap:balance;margin:0}
+.it{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:0;color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold-soft);outline-offset:3px}
+.btn-gold{background:var(--gold);color:var(--forest)}
+.btn-gold:hover{box-shadow:0 12px 30px -10px rgba(199,165,92,.65)}
+.btn-ghost{color:var(--cream);border:1.5px solid rgba(242,233,214,.35);background:transparent}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:rgba(2,41,39,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(242,233,214,.08)}
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px}
+.logo{display:flex;align-items:baseline;gap:8px;color:var(--cream);text-decoration:none}
+.logo b{font-weight:800;font-size:20px;letter-spacing:.08em}
+.logo span{font-family:var(--serif);font-style:italic;font-size:16px;color:var(--soft)}
+.hdr .btn{min-height:44px;padding:0 18px;font-size:14px}
+@media(max-width:600px){.hdr .btn{display:none}}
+</style>
+<header class="band"><div class="inner hdr">
+  <a class="logo" href="#top"><b>BONSAÏ</b><span>services financiers</span></a>
+  <a class="btn btn-gold" href="https://rdv.bonsaisf.com/#/RDVDominique">Parler à Dominique</a>
+</div></header>
+
+<style>
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse 70% 60% at 75% 40%,var(--forest-2) 0%,var(--forest) 70%)}
+.kanji{position:absolute;right:10px;top:24px;writing-mode:vertical-rl;font-family:'Noto Serif JP',serif;font-size:clamp(80px,14vw,180px);line-height:1;color:rgba(242,233,214,.045);pointer-events:none}
+.hero .inner{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:28px 48px;padding-block:48px 56px}
+.hero-copy{display:flex;flex-direction:column;gap:20px}
+.hero h1{font-weight:800;font-size:clamp(38px,6.4vw,76px);line-height:.98;letter-spacing:-.035em}
+.lead{margin:0;font-size:clamp(17px,2.2vw,19px);color:var(--soft);max-width:34em}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.stat{display:flex;flex-wrap:wrap;gap:10px 28px;padding-top:18px;border-top:1px solid rgba(242,233,214,.12);font-size:14px;color:var(--soft)}
+.stat strong{color:var(--cream);font-size:18px;display:block}
+.chart{position:relative;background:rgba(1,29,28,.55);border:1px solid rgba(199,165,92,.3);border-radius:22px;padding:22px 20px 14px}
+.chart .cap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--soft);text-transform:uppercase}
+.chart .now{font-family:var(--display);font-weight:800;font-size:clamp(44px,7vw,72px);line-height:1;letter-spacing:-.03em;color:var(--cream);margin:8px 0 2px}
+.chart .now small{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:22px;color:var(--gold);letter-spacing:0;margin-top:6px}
+.fig{position:relative;height:250px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+@keyframes draw{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
+@keyframes pulse{0%,100%{r:6;opacity:1}50%{r:11;opacity:.55}}
+.stepline{animation:draw 2.2s ease-out forwards}
+.dot-now{animation:pulse 2.4s ease-in-out infinite}
+@media(max-width:860px){.hero .inner{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main id="top">
+<section class="hero band">
+  <div class="kanji" aria-hidden="true">盆栽</div>
+  <div class="inner">
+    <div class="hero-copy">
+      <span class="eyebrow">Radar des taux · BONSAÏ</span>
+      <h1>Les taux bougent. <span class="it">Et ton hypothèque ?</span></h1>
+      <p class="lead">Quatre outils simples pour voir, en 30 secondes, ce que les décisions de la Banque du Canada changent pour toi : ton renouvellement, une pénalité, ton taux variable ou la manœuvre Smith.</p>
+      <div class="ctas">
+        <a class="btn btn-gold" href="#outils">Calculer mon impact</a>
+        <a class="btn btn-ghost" href="https://rdv.bonsaisf.com/#/RDVDominique">Parler à Dominique</a>
+      </div>
+      <div class="stat">
+        <span><strong id="stDir">2,50 %</strong>taux directeur</span>
+        <span><strong id="stLast">28 oct. 2026</strong>dernière décision</span>
+        <span><strong id="stNext">9 déc. 2026</strong>prochaine annonce</span>
+      </div>
+    </div>
+    <div class="chart" aria-label="Évolution du taux directeur de la Banque du Canada de 2023 à 2026">
+      <div class="cap"><span>Taux directeur · Banque du Canada</span><span>2023 → 2026</span></div>
+      <div class="now" id="nowRate">2,50 %<small id="nowNote">1re hausse depuis 2023</small></div>
+      <div class="fig"><svg id="rateFig" role="img" aria-label="Courbe en escalier du taux directeur"></svg></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.tools{background:var(--cream);color:var(--ink)}
+.tools .inner{padding-block:72px;display:flex;flex-direction:column;gap:32px}
+.sec-head{display:flex;flex-direction:column;gap:12px;max-width:760px}
+.tools .eyebrow{color:#8A4A2E}
+h2{font-weight:800;font-size:clamp(30px,4.6vw,52px);line-height:1.02;letter-spacing:-.03em}
+.tools h2 .it{color:var(--moss)}
+.sec-head p{margin:0;font-size:18px;color:var(--ink-soft)}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tab{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:16px 18px;border-radius:16px;border:1.5px solid #E1D6BE;background:var(--paper);color:var(--ink);font-family:inherit;cursor:pointer;min-height:44px;transition:border-color .2s,background .2s,transform .2s}
+.tab:hover{transform:translateY(-2px)}
+.tab .n{font-family:var(--serif);font-style:italic;font-size:30px;line-height:1;color:var(--gold)}
+.tab b{font-size:16px;line-height:1.2}
+.tab span{font-size:13px;color:var(--ink-soft)}
+.tab[aria-selected=true]{background:var(--forest);border-color:var(--forest);color:var(--cream)}
+.tab[aria-selected=true] span{color:var(--soft)}
+@media(max-width:860px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.panel{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);border-radius:24px;overflow:hidden;border:1px solid #E1D6BE;background:var(--paper)}
+@media(max-width:860px){.panel{grid-template-columns:minmax(0,1fr)}}
+.form{padding:28px 26px;display:flex;flex-direction:column;gap:18px}
+.form h3{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.form .q{margin:0;color:var(--ink-soft);font-size:15.5px}
+.f{display:flex;flex-direction:column;gap:6px}
+.f label{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:14.5px}
+.f .val{display:flex;align-items:center;gap:8px}
+.f input[type=number]{width:100%;font:600 17px var(--display);color:var(--ink);background:#fff;border:1.5px solid #D9CDB2;border-radius:12px;padding:10px 12px;min-height:46px}
+.f .u{font-family:var(--mono);font-size:13px;color:var(--ink-soft);white-space:nowrap}
+.f input[type=range]{width:100%;accent-color:var(--moss);height:28px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#EFE6D2;border-radius:12px;padding:4px}
+.seg button{min-height:42px;border:0;border-radius:9px;background:transparent;font:600 15px var(--display);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--forest);color:var(--cream)}
+.sample{font-size:13px;color:var(--ink-soft);margin:0}
+.res{position:relative;background:var(--forest);color:var(--cream);padding:30px 28px;display:flex;flex-direction:column;gap:18px}
+.res .k{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.big{font-weight:800;font-size:clamp(46px,7vw,80px);line-height:1;letter-spacing:-.035em;white-space:nowrap}
+.big.up{color:#F08C6E}.big.down{color:#9FD3B2}
+.sub{font-family:var(--serif);font-style:italic;font-size:22px;line-height:1.3;color:var(--gold-soft);margin:0}
+.bars{display:flex;flex-direction:column;gap:12px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;align-items:center;gap:12px;font-size:14px}
+.bar .t{color:var(--soft)}
+.bar .track{height:14px;border-radius:999px;background:rgba(242,233,214,.1);overflow:hidden}
+.bar .fill{height:100%;border-radius:999px;background:var(--gold);width:0;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.bar .fill.alt{background:var(--leaf)}.bar .fill.hot{background:var(--ember)}
+.bar .v{font-weight:700;white-space:nowrap;text-align:right}
+@media(max-width:520px){.bar{grid-template-columns:minmax(0,1fr) auto}.bar .track{grid-column:1/-1;grid-row:2}}
+.cells{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cell{border:1px solid rgba(199,165,92,.3);border-radius:14px;padding:12px 14px}
+.cell b{display:block;font-size:22px;font-weight:800;white-space:nowrap}
+.cell span{font-size:13px;color:var(--soft)}
+.cta{margin-top:auto;padding-top:18px;border-top:1px solid rgba(242,233,214,.12);display:flex;flex-direction:column;gap:12px}
+.cta p{margin:0;font-size:16px}
+.cta .btn{align-self:flex-start}
+.fine{font-size:13px;color:var(--soft);margin:0}
+</style>
+<section class="tools band" id="outils">
+  <div class="inner">
+    <div class="sec-head">
+      <span class="eyebrow">Tes chiffres, tes résultats</span>
+      <h2>Quatre questions. <span class="it">Quatre réponses claires.</span></h2>
+      <p>Choisis ta situation, entre tes chiffres. Les résultats se mettent à jour au fur et à mesure, et rien n'est enregistré.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Outils">
+      <button class="tab" role="tab" id="t-renouvellement" data-id="renouvellement"><span class="n">1</span><b>Mon renouvellement</b><span>Combien mon paiement va changer ?</span></button>
+      <button class="tab" role="tab" id="t-briser" data-id="briser"><span class="n">2</span><b>Briser ou pas ?</b><span>Ma pénalité contre mon économie</span></button>
+      <button class="tab" role="tab" id="t-variable" data-id="variable"><span class="n">3</span><b>Si le variable monte</b><span>Une autre hausse, ça coûte combien ?</span></button>
+      <button class="tab" role="tab" id="t-smith" data-id="smith"><span class="n">4</span><b>Manœuvre Smith</b><span>Rendre mes intérêts déductibles</span></button>
+    </div>
+    <div class="panel" id="panel" role="tabpanel">
+      <div class="form" id="form"></div>
+      <div class="res" id="res" aria-live="polite"></div>
+    </div>
+    <p class="sample">Les chiffres de départ sont des exemples : remplace-les par les tiens.</p>
+  </div>
+</section>
+
+<style>
+.final{background:radial-gradient(ellipse 60% 70% at 50% 100%,var(--forest-2),var(--deep) 70%);text-align:center}
+.final .inner{padding-block:84px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.final p{margin:0;font-size:18px;color:var(--soft);max-width:34em}
+.sign{font-family:var(--serif);font-style:italic;font-size:26px;color:var(--gold-soft)}
+footer{background:var(--deep);border-top:1px solid rgba(242,233,214,.08)}
+footer .inner{padding-block:32px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;font-size:13px;color:var(--soft)}
+footer strong{color:var(--cream)}
+footer .contact{display:flex;flex-direction:column;gap:4px}
+footer .legal{max-width:560px;margin:0}
+</style>
+<section class="final band" id="reserver">
+  <div class="inner">
+    <span class="eyebrow">Une conversation, sans pression</span>
+    <h2>Tes vrais chiffres, <span class="it">calculés avec toi.</span></h2>
+    <p>Un outil donne une tendance. Ton contrat, ton prêteur et tes projets donnent la vraie réponse. Prends 20 minutes avec Dominique, sans frais : tu repars avec un plan clair.</p>
+    <a class="btn btn-gold" href="https://rdv.bonsaisf.com/#/RDVDominique">Réserver mon appel de 20 min</a>
+    <span class="sign">Welcome Home.</span>
+  </div>
+</section>
+</main>
+<footer class="band"><div class="inner">
+  <div class="contact"><strong>Dominique Gonthier · BONSAÏ Services financiers</strong><span>819 840-3777, poste 201</span><span>services@bonsaisf.com</span></div>
+  <p class="legal">Courtier hypothécaire indépendant. Représentant de courtier en épargne collective auprès de MICA. Les résultats sont des estimations à titre indicatif ; ils ne remplacent pas une analyse de ta situation.</p>
+</div></footer>
+
+<script>
+{
+const RDV='https://rdv.bonsaisf.com/#/RDVDominique';
+/* Taux directeur : mettre à jour après chaque annonce (dernière ligne = décision la plus récente) */
+const HIST=[['2023-07-12',5.00],['2024-06-05',4.75],['2024-07-24',4.50],['2024-09-04',4.25],['2024-10-23',3.75],['2024-12-11',3.25],['2025-01-29',3.00],['2025-03-12',2.75],['2025-09-17',2.50],['2025-10-29',2.25],['2026-10-28',2.50]];
+const NEXT='2026-12-09';
+const money=new Intl.NumberFormat('fr-CA',{style:'currency',currency:'CAD',maximumFractionDigits:0});
+const pct=v=>v.toLocaleString('fr-CA',{minimumFractionDigits:2,maximumFractionDigits:2})+' %';
+const dLong=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('fr-CA',{day:'numeric',month:'short',year:'numeric'})};
+const $=id=>document.getElementById(id);
+
+/* hero */
+const last=HIST[HIST.length-1],prev=HIST[HIST.length-2];
+$('stDir').textContent=pct(last[1]);$('stLast').textContent=dLong(last[0]);$('stNext').textContent=dLong(NEXT);
+$('nowRate').firstChild.textContent=pct(last[1]);
+const dv=(last[1]-prev[1]).toLocaleString('fr-CA',{minimumFractionDigits:2});$('nowNote').textContent=last[1]>prev[1]?'en hausse de '+dv+' point le '+dLong(last[0]):last[1]<prev[1]?'en baisse de '+dv.replace('-','')+' point le '+dLong(last[0]):'maintenu le '+dLong(last[0]);
+const fig=$('rateFig');
+const t0=new Date(2023,5,1).getTime(),nx=NEXT.split('-').map(Number),t1=new Date(nx[0],nx[1]-1,nx[2]).getTime()+40*864e5;
+const drawFig=()=>{
+  const W=fig.clientWidth,H=fig.clientHeight,pl=8,pr=W<520?56:96,pt=18,pb=26,lo=1.75,hi=5.25;
+  const x=s=>{const [y,m,d]=s.split('-').map(Number);return pl+(new Date(y,m-1,d).getTime()-t0)/(t1-t0)*(W-pl-pr)};
+  const y=v=>pt+(hi-v)/(hi-lo)*(H-pt-pb);
+  let d='M'+pl+' '+y(HIST[0][1]);
+  HIST.forEach(([s,v])=>{d+=' H'+x(s).toFixed(1)+' V'+y(v).toFixed(1)});
+  const xl=x(last[0]),xn=x(NEXT);d+=' H'+xn.toFixed(1);
+  const grid=[2,3,4,5].map(v=>`<line x1="${pl}" x2="${W-pr+20}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(242,233,214,.08)"/><text x="${W-pr+26}" y="${y(v)+4}" font-family="JetBrains Mono" font-size="11" fill="#BDB9AD">${v} %</text>`).join('');
+  const years=['2024','2025','2026'].map(a=>`<text x="${x(a+'-01-01')}" y="${H-6}" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#BDB9AD">${a}</text>`).join('');
+  fig.innerHTML=grid+years+
+   `<path d="${d} V${H-pb} H${pl} Z" fill="rgba(199,165,92,.10)"/>`+
+   `<path class="stepline" d="${d}" fill="none" stroke="#C7A55C" stroke-width="3" stroke-linejoin="round" style="--len:2400;stroke-dasharray:2400"/>`+
+   `<line x1="${xn}" x2="${xn}" y1="${pt}" y2="${H-pb}" stroke="#E2CC98" stroke-dasharray="4 6"/>`+
+   `<text x="${xn}" y="${pt-4}" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#E2CC98">${W<520?'9 déc.':'9 déc. ?'}</text>`+
+   `<circle class="dot-now" cx="${xl}" cy="${y(last[1])}" r="6" fill="#D2553A"/>`+
+   `<text x="${pl+4}" y="${y(5)-8}" font-family="Instrument Serif" font-style="italic" font-size="16" fill="#E2CC98">5 % en 2023</text>`;
+};
+const ro=new ResizeObserver(drawFig);ro.observe(fig);
+
+/* maths : taux fixes canadiens composés semestriellement */
+const im=r=>Math.pow(1+r/200,1/6)-1;
+const pay=(B,r,years)=>{const i=im(r),n=years*12;return i===0?B/n:B*i/(1-Math.pow(1+i,-n))};
+
+const TOOLS={
+ renouvellement:{t:'Mon renouvellement',q:'Ton hypothèque arrive à échéance ? Vois tout de suite combien ton paiement mensuel va changer au nouveau taux.',
+  f:[['solde','Solde à renouveler',300000,10000,1500000,5000,'$'],['amort','Amortissement restant',20,5,30,1,'ans'],['actuel','Ton taux actuel',2.29,0.5,9,0.01,'%'],['nouveau','Taux offert aujourd\'hui',4.09,0.5,9,0.01,'%']],
+  calc:v=>{const a=pay(v.solde,v.actuel,v.amort),b=pay(v.solde,v.nouveau,v.amort),d=b-a,mx=Math.max(a,b);
+   return {k:'Ton paiement mensuel',big:(d>=0?'+':'−')+money.format(Math.abs(d)),cls:d>0?'up':'down',
+    sub:d>0?`de plus par mois, soit ${money.format(d*60)} sur un terme de 5 ans.`:`de moins par mois, soit ${money.format(-d*60)} d'économie sur 5 ans.`,
+    bars:[['Aujourd\'hui',a,mx,'alt'],['Au renouvellement',b,mx,d>0?'hot':'']],
+    cta:'Ton renouvellement arrive ? Commence à comparer 120 jours avant l\'échéance, pas à la réception de la lettre de ton prêteur.',btn:'Comparer mes options'}}},
+ briser:{t:'Briser ou pas ?',q:'Avant de casser ton hypothèque pour un meilleur taux, compare la pénalité estimée à ce que tu économiserais d\'ici la fin de ton terme.',
+  seg:['type',['Taux fixe','fixe'],['Taux variable','variable']],
+  f:[['solde','Solde actuel',300000,10000,1500000,5000,'$'],['contrat','Taux de ton contrat',5.49,0.5,9,0.01,'%'],['offert','Meilleur taux offert aujourd\'hui',4.09,0.5,9,0.01,'%'],['comp','Taux de ton prêteur pour le temps restant',4.79,0.5,9,0.01,'%'],['mois','Mois restants au terme',24,1,60,1,'mois']],
+  calc:v=>{const trois=v.solde*v.contrat/100/12*3,ird=Math.max(0,v.solde*(v.contrat-v.comp)/100*v.mois/12);
+   const pen=v.type==='fixe'?Math.max(trois,ird):trois,eco=Math.max(0,v.solde*(v.contrat-v.offert)/100*v.mois/12),net=eco-pen,mx=Math.max(pen,eco,1);
+   return {k:'Bilan estimé si tu brises maintenant',big:(net>=0?'+':'−')+money.format(Math.abs(net)),cls:net>0?'down':'up',
+    sub:net>0?'Briser pourrait valoir la peine : l\'économie dépasse la pénalité estimée.':'La pénalité estimée mange l\'économie. Mieux vaut sans doute attendre, ou négocier autrement.',
+    bars:[['Pénalité estimée',pen,mx,'hot'],['Économie d\'ici la fin du terme',eco,mx,'alt']],
+    cells:[[money.format(trois),'3 mois d\'intérêts'],[v.type==='fixe'?money.format(ird):'Ne s\'applique pas','Différentiel de taux']],
+    note:v.type==='fixe'?'Plusieurs grandes banques calculent le différentiel avec leur taux affiché : la pénalité réelle peut être plus élevée.':'',
+    cta:'Ta pénalité exacte dépend de ton contrat et de ton prêteur. Dominique la calcule avec toi.',btn:'Faire calculer ma pénalité'}}},
+ variable:{t:'Si le variable monte',q:'Ton taux variable suit le taux préférentiel. Vois ce qu\'une ou plusieurs hausses de la Banque du Canada changeraient à ton paiement.',
+  f:[['solde','Solde actuel',400000,10000,1500000,5000,'$'],['amort','Amortissement restant',25,5,30,1,'ans'],['taux','Ton taux variable',4.45,0.5,9,0.01,'%']],
+  calc:v=>{const a=pay(v.solde,v.taux,v.amort),steps=[0.25,0.5,1].map(s=>[s,pay(v.solde,v.taux+s,v.amort)-a]),mx=steps[2][1];
+   return {k:'Pour chaque hausse de 0,25 point',big:'+'+money.format(steps[0][1]),cls:'up',sub:`de plus par mois sur un paiement actuel de ${money.format(a)}.`,
+    bars:steps.map(([s,d])=>['+'+pct(s).replace(' %',' pt'),d,mx,'hot']),barsVal:d=>'+'+money.format(d)+'/mois',
+    cta:'Tu hésites entre rester au variable ou bloquer un taux fixe ? On regarde ta situation ensemble.',btn:'Variable ou fixe : en parler'}}},
+ smith:{t:'Manœuvre Smith',q:'Chaque mois, le capital remboursé est réemprunté pour investir : les intérêts deviennent déductibles, et le remboursement d\'impôt va directement sur l\'hypothèque.',
+  f:[['solde','Solde hypothécaire',350000,50000,1500000,5000,'$'],['taux','Taux hypothécaire',4.09,0.5,9,0.01,'%'],['amort','Amortissement restant',25,5,30,1,'ans'],['marge','Taux de la marge de crédit',5.20,1,12,0.05,'%'],['tmi','Ton taux marginal d\'impôt',37.12,10,54,0.1,'%']],
+  calc:v=>{const i=im(v.taux),M=pay(v.solde,v.taux,v.amort);let B=v.solde,D=0,ded=0,n=0,r1=0,r5=0,tot=0;
+   while(B>0.5&&n<v.amort*12){const int=B*i,p=Math.min(M-int,B);B-=p;D+=p;ded+=D*v.marge/100/12;n++;
+    if(n%12===0){const rf=Math.min(ded*v.tmi/100,B);if(n===12)r1=rf;if(n===60)r5=rf;B-=rf;D+=rf;tot+=ded*v.tmi/100;ded=0}}
+   const gain=(v.amort*12-n)/12,mx=v.amort;
+   return {k:'Hypothèque remboursée plus vite de',big:gain.toLocaleString('fr-CA',{maximumFractionDigits:1})+' ans',cls:'down',
+    sub:`Ta dette non déductible devient peu à peu une dette déductible de ${money.format(D)}, investie à ton nom.`,
+    bars:[['Remboursement normal',v.amort,mx,''],['Avec la manœuvre',n/12,mx,'alt']],barsVal:y=>y.toLocaleString('fr-CA',{maximumFractionDigits:1})+' ans',
+    cells:[[money.format(r5),'Remboursement d\'impôt, an 5'],[money.format(tot),'Remboursements d\'impôt cumulés']],
+    note:'Rendement des placements non inclus ; les intérêts de la marge sont payés de ta poche ou capitalisés selon ta stratégie.',
+    cta:'La manœuvre Smith se bâtit sur mesure : hypothèque, marge et placements doivent travailler ensemble. Dominique en a fait sa spécialité.',btn:'Voir si c\'est pour moi'}}}
+};
+const state={};
+Object.keys(TOOLS).forEach(k=>{state[k]={};TOOLS[k].f.forEach(f=>state[k][f[0]]=f[2]);if(TOOLS[k].seg)state[k][TOOLS[k].seg[0]]=TOOLS[k].seg[1][1]});
+try{const s=JSON.parse(localStorage.getItem('bonsai-outils')||'{}');Object.keys(s).forEach(k=>{if(state[k])Object.assign(state[k],s[k])})}catch(e){}
+let cur='renouvellement';
+const unit=u=>u==='$'?'$':u;
+const fmtIn=(v,step)=>step<1?String(v):String(Math.round(v));
+
+const renderForm=()=>{
+  const T=TOOLS[cur],v=state[cur];
+  let h=`<h3>${T.t}</h3><p class="q">${T.q}</p>`;
+  if(T.seg){const [key,...opts]=T.seg;h+=`<div class="seg" role="group" aria-label="Type de taux">${opts.map(([l,val])=>`<button type="button" data-seg="${key}" data-v="${val}" aria-pressed="${v[key]===val}">${l}</button>`).join('')}</div>`}
+  h+=T.f.map(([id,l,def,mn,mx,st,u])=>`<div class="f"><label for="i-${id}">${l}</label><div class="val"><input type="number" id="i-${id}" data-k="${id}" min="${mn}" max="${mx}" step="${st}" value="${fmtIn(v[id],st)}" inputmode="decimal"><span class="u">${unit(u)}</span></div><input type="range" aria-label="${l}" data-r="${id}" min="${mn}" max="${mx}" step="${st}" value="${v[id]}"></div>`).join('');
+  $('form').innerHTML=h;
+};
+const renderRes=()=>{
+  const T=TOOLS[cur],r=T.calc(state[cur]),fv=T.f.length?r.barsVal||money.format:money.format;
+  $('res').innerHTML=`<span class="k">${r.k}</span><div class="big ${r.cls}">${r.big}</div><p class="sub">${r.sub}</p>`+
+   `<div class="bars">${r.bars.map(([t,val,mx,c])=>`<div class="bar"><span class="t">${t}</span><div class="track"><div class="fill ${c}" data-w="${Math.max(2,val/mx*100).toFixed(1)}"></div></div><span class="v">${fv(val)}</span></div>`).join('')}</div>`+
+   (r.cells?`<div class="cells">${r.cells.map(([b,s])=>`<div class="cell"><b>${b}</b><span>${s}</span></div>`).join('')}</div>`:'')+
+   (r.note?`<p class="fine">${r.note}</p>`:'')+
+   `<div class="cta"><p>${r.cta}</p><a class="btn btn-gold" href="${RDV}">${r.btn}</a></div>`;
+  requestAnimationFrame(()=>document.querySelectorAll('#res .fill').forEach(f=>f.style.width=f.dataset.w+'%'));
+  try{localStorage.setItem('bonsai-outils',JSON.stringify(state))}catch(e){}
+};
+const select=(id,scroll)=>{
+  if(!TOOLS[id])id='renouvellement';cur=id;
+  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.id===id));
+  $('panel').setAttribute('aria-labelledby','t-'+id);
+  renderForm();renderRes();
+  if(scroll)$('outils').scrollIntoView({behavior:'smooth'});
+};
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{select(t.dataset.id);try{history.replaceState(null,'','#'+t.dataset.id)}catch(e){}}));
+$('form').addEventListener('input',e=>{
+  const k=e.target.dataset.k||e.target.dataset.r;if(!k)return;
+  const f=TOOLS[cur].f.find(x=>x[0]===k),n=parseFloat(String(e.target.value).replace(',','.'));
+  if(isNaN(n))return;const val=Math.min(f[4],Math.max(f[3],n));state[cur][k]=val;
+  if(e.target.dataset.r){const ni=$('i-'+k);if(ni)ni.value=fmtIn(val,f[5])}else{const rg=document.querySelector(`[data-r="${k}"]`);if(rg)rg.value=val}
+  renderRes();
+});
+$('form').addEventListener('click',e=>{const b=e.target.closest('[data-seg]');if(!b)return;state[cur][b.dataset.seg]=b.dataset.v;renderForm();renderRes()});
+const fromHash=()=>{const h=location.hash.slice(1);if(TOOLS[h])select(h,true)};
+window.addEventListener('hashchange',fromHash);
+select(TOOLS[location.hash.slice(1)]?location.hash.slice(1):'renouvellement',!!TOOLS[location.hash.slice(1)]);
+}
+</script>
+</body>
+</html>
