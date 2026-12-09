@@ -351,9 +351,11 @@ const select=(id,scroll)=>{
   document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.id===id));
   $('panel').setAttribute('aria-labelledby','t-'+id);
   renderForm();renderRes();
-  if(scroll)$('outils').scrollIntoView({behavior:'smooth'});
+  if(scroll)goTo();
 };
-document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{select(t.dataset.id);try{history.replaceState(null,'','#'+t.dataset.id)}catch(e){}}));
+const goTo=()=>{const mob=innerWidth<=860,el=$(mob?'panel':'outils'),hd=document.querySelector('header'),off=(hd?hd.offsetHeight:0)+(mob?12:0);
+  window.scrollTo({top:el.getBoundingClientRect().top+scrollY-off,behavior:'smooth'})};
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{select(t.dataset.id,innerWidth<=860);try{history.replaceState(null,'','#'+t.dataset.id)}catch(e){}}));
 $('form').addEventListener('input',e=>{
   const k=e.target.dataset.k||e.target.dataset.r;if(!k)return;
   const f=TOOLS[cur].f.find(x=>x[0]===k),n=parseFloat(String(e.target.value).replace(',','.'));
@@ -365,7 +367,8 @@ $('form').addEventListener('click',e=>{const b=e.target.closest('[data-seg]');if
 const fromHash=()=>{const h=location.hash.slice(1);if(TOOLS[h])select(h,true)};
 window.addEventListener('hashchange',fromHash);
 document.querySelectorAll('.qs a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const id=a.getAttribute('href').slice(1);select(id,true);try{history.replaceState(null,'','#'+id)}catch(x){}}));
-select(TOOLS[location.hash.slice(1)]?location.hash.slice(1):'variable',!!TOOLS[location.hash.slice(1)]);
+select(TOOLS[location.hash.slice(1)]?location.hash.slice(1):'variable',false);
+if(TOOLS[location.hash.slice(1)]){const go=()=>setTimeout(goTo,150);document.readyState==='complete'?go():addEventListener('load',go)}
 }
 </script>
 </body>
